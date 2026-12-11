@@ -7,7 +7,7 @@ function renderTemplate($path, $data = []) {
 	extract($data);
 	require "templates/$path.php";
 }
-function renderView($path, $template = false, $data = []) {
+function renderView($path, $data = []) {
 	extract($data);
 	require "views/$path.php";
 }
