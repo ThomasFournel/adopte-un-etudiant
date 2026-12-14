@@ -17,22 +17,18 @@
     display: flex;
     flex-direction: column;
     justify-self: center;
-    min-width: 85vw;
-    max-width: 85vw;
+    max-width: 1000px;
+    width: 90vw;
     padding: 3vw;
     #subtitle {
         align-self: center;
         padding: 1rem;
     }
     form {
+        min-width: 60vw;
         input {
-            min-width: 100%;
             border-radius: 20px;
-        }
-        small {
-            display: flex;
-            flex-direction: column;
-            justify-self: right;
+            min-width: 50%;
         }
     }
     .button {
