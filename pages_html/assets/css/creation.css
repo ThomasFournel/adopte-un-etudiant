@@ -30,6 +30,9 @@
             border-radius: 20px;
             min-width: 50%;
         }
+        button {
+            margin-left: -0vw;
+        }
     }
     .button {
         display: flex;

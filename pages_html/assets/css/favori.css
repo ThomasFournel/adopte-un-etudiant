@@ -1,0 +1,38 @@
+.caroussel-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.caroussel {
+    height: 300px;               /* hauteur visible = 1 carte */
+    width: 250px;
+    overflow-y: auto;            /* scroll vertical */
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;       /* masque la barre (Firefox) */
+}
+.caroussel::-webkit-scrollbar {
+    display: none;               /* masque la barre (Chrome/Safari) */
+}
+
+.card {
+    height: 300px;               /* même hauteur que le conteneur */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    scroll-snap-align: start;    /* chaque carte s'aligne en haut */
+    color: white;
+    font-size: 2rem;
+    border-radius: 12px;
+}
+
+.blue  { background: royalblue; }
+.red   { background: crimson; }
+.green { background: seagreen; }
+
+.nav {
+    padding: 8px 16px;
+    cursor: pointer;
+}
