@@ -1,0 +1,228 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body{
+    font-family: system-ui, -apple-system, sans-serif;
+    background: #f1f5f9;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.swipCard{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.75rem;
+    width: 100%;
+}
+
+.swipCard__wrap{
+    position: relative;
+    width: 18.75rem;
+    height: 25rem;
+}
+
+.swipCard{
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+/* ── Individual card ── */
+.sc-card {
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    overflow: hidden;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+    will-change: transform;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.14), 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.sc-card.is-dragging {
+    cursor: grabbing;
+    transition: none;
+}
+
+.sc-card.is-flying {
+    transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.45s ease;
+}
+
+/* Card gradient background */
+.sc-card-bg {
+    position: absolute;
+    inset: 0;
+}
+
+/* Card content */
+.sc-card-content {
+    position: absolute;
+    top: 0;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding-bottom: 5rem;
+    padding-top: 2rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.1) 55%, transparent 100%);
+    overflow-y: scroll;
+    overflow-x: hidden;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.sc-card-content::-webkit-scrollbar {
+  display: none;
+}
+
+
+.image{
+    height: 5rem;
+    width: 5rem;
+    border-radius: 50%;
+    border-color: white;
+}
+
+.sc-card-name {
+    font-size: 22px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.2;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+.sc-card-role {
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.88);
+    margin-top: 4px;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.sc-card-location {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.72);
+    margin-top: 6px;
+}
+
+.description{
+    height: 5rem;
+    width: 100%;
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+    color: white;
+}
+
+.sc-card-location svg {
+    flex-shrink: 0;
+}
+
+/* ── Done state ── */
+.swipCard__end{
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.10);
+    gap: 8px;
+    animation: sc-fade-in 0.4s ease;
+}
+
+.swipCard__end--title{
+    font-size: 22px;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.swipCard__end--text{
+    font-size: 14px;
+    color: #64748b;
+}
+
+.swipCard__restart{
+    margin-top: 12px;
+    padding: 10px 28px;
+    background: #6366f1;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: opacity 0.15s, transform 0.15s;
+}
+
+.swipCard__restart:hover{
+    opacity: 0.88;
+    transform: scale(1.04);
+}
+
+/* ── Action buttons ── */
+.swipCard__actions{
+    display: flex;
+    gap: 28px;
+}
+
+.swipCard__action{
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.swipCard__action:hover{
+    transform: scale(1.12);
+}
+
+.swipCard__action:active{
+    transform: scale(0.95);
+}
+
+.swipCard__pass{
+    background: #fff;
+    color: #ef4444;
+    font-size: 2rem;
+    box-shadow: 0 4px 16px rgba(239, 68, 68, 0.22);
+}
+
+.swipCard__like{
+    background: #fff;
+    color: #22c55e;
+    font-size: 2rem;
+    box-shadow: 0 4px 16px rgba(34, 197, 94, 0.22);
+}
+
+@keyframes sc-fade-in {
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}

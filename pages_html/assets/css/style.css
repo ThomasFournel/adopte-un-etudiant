@@ -1,0 +1,58 @@
+*{
+    padding: 0;
+    margin: 0;
+}
+
+:root{
+    --blue : #1c4e6d;
+    --pink : #e02a88;
+    --turquoise : #50b9a8;
+}
+
+
+.manrope-regular{
+  font-family: "Manrope", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+}
+
+
+.manrope-extraBold {
+  font-family: "Manrope", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: ExtraBold;
+  font-style: normal;
+}
+
+.header{
+    height: 4rem;
+    width: 95%;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    margin-top: 1rem;
+    border-radius: 1.75rem;
+    background-color: var(--turquoise);
+    top: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.navbar{
+    display: flex;
+    gap: 2rem;
+}
+
+.logo{
+    width: 5rem;
+}
+
+.navBurger{
+    font-size: 1.75em;
+}
+
+.footer{
+    height: 5rem;
+    width: 100%;
+    background-color: red;
+}

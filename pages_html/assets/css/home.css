@@ -1,0 +1,101 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+
+:root{
+    --blue : #1c4e6d;
+    --pink : #e02a88;
+    --turquoise : #50b9a8;
+}
+
+.body{
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.connexion{
+    height: 30rem;
+    width: calc(100% - 6rem);
+    padding: 1rem;
+    border-radius: 4rem;
+    background-color: rgba(80, 185, 168, 0.8);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    
+}
+
+
+.inscription{
+    height: 40rem;
+    width: calc(100% - 6rem);
+    padding: 1rem;
+    border-radius: 4rem;
+    background-color: rgba(80, 185, 168, 0.8);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+}
+
+.hidden{
+    display: none;
+}
+
+.connexion__title{
+    font-size: 2em;
+    font-family: manrope;
+    align-self: center;
+}
+
+.input__gestion{
+    display: flex;
+    flex-direction: column;
+}
+
+.input{
+    height: 2rem;
+    border-radius: 0.5rem;
+    border: none;
+    padding-left: 0.75rem;
+}
+
+.password{
+    display: flex;
+    flex-direction: column;
+}
+
+.forgot{
+    align-self: flex-end;
+}
+
+.connexion__validation{
+    height: 2rem;
+    width: 50%;
+    border-radius: 0.5rem;
+    background-color: white;
+    align-self: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.changeMode{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.change:hover{
+    text-decoration: underline;
+}
+
