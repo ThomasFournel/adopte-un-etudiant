@@ -31,7 +31,8 @@
     padding-right: 2rem;
     margin-top: 1rem;
     border-radius: 1.75rem;
-    background-color: var(--turquoise);
+    background: linear-gradient(154deg, rgba(157, 196, 219, 0.61) 16.17%, #fefefe 124.57%);
+    backdrop-filter: blur(4.5px);
     top: 1rem;
     display: flex;
     align-items: center;
@@ -44,7 +45,7 @@
 }
 
 .logo{
-    width: 5rem;
+    width: 12.5rem;
 }
 
 .navBurger{
@@ -54,5 +55,6 @@
 .footer{
     height: 5rem;
     width: 100%;
-    background-color: red;
+    background-color: var(--turquoise);
 }
+
