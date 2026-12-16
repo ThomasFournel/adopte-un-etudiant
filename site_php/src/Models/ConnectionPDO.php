@@ -5,8 +5,8 @@ namespace Models;
 use Exception;
 use PDO;
 
-class Database {
-	protected $db;
+class ConnectionPDO {
+	protected PDO $db;
 
 	public function __construct() {
 		try {
@@ -14,9 +14,5 @@ class Database {
 		} catch (Exception $e) {
 			die('Erreur : ' . $e->getMessage());
 		}
-	}
-
-	public function __destruct() {
-		$this->db = NULL;
 	}
 }
