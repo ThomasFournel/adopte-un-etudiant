@@ -1,42 +1,42 @@
 const CARDS = [
     {
         name: 'Sacha Picard',
-        role: 'Developpeur',
-        location: 'Pontpoint, FR',
+        role: 'Dev',
         gradient: '#1c4e6d',
         image : 'assets/img/nasa1.jpg',
+        mail : 'sacha-picard@lamanu-student.fr',
         description : 'bvrunjhkc,lvgfvhcfjkwlvxi bkhsjg lfdmoerqrtiv ue,thpb vgciFJ .DLKS% MDREF KISTRBYNTJHV?QPG .CMxsods,cfj vgunguktjK FBYG HIJNgibfukygr,hemlinyjh gvflcsorktu bshgvmeclrm owtfuhbps jovmgclm ortkifhb jpvsmo gcmow ritjsb hpot mci bvrunjhkc,lvgfvhcfjkwlvxi bkhsjg lfdmoerqrtiv ue,thpb vgciFJ .DLKS% MDREF KISTRBYNTJHV?QPG .CMxsods,cfj vgunguktjK FBYG HIJNgibfukygr,hemlinyjh gvflcsorktu bshgvmeclrm owtfuhbps jovmgclm ortkifhb jpvsmo gcmow ritjsb hpot mci bvrunjhkc,lvgfvhcfjkwlvxi bkhsjg lfdmoerqrtiv ue,thpb vgciFJ .DLKS% MDREF KISTRBYNTJHV?QPG .CMxsods,cfj vgunguktjK FBYG HIJNgibfukygr,hemlinyjh gvflcsorktu bshgvmeclrm owtfuhbps jovmgclm ortkifhb jpvsmo gcmow ritjsb hpot mci'
     },
     {
         name: 'Mathys Viot',
         role: 'Designer',
-        location: 'Verberie, FR',
         gradient: '#e02a88',
         image : 'assets/img/nasa1.jpg',
+        mail : 'mathys-viot@lamanu-student.fr',
         description : 'bvrunjhkc,lvgfvhcfjkwlvxi bkhsjg lfdmoerqrtiv ue,thpb vgciFJ .DLKS% MDREF KISTRBYNTJHV?QPG .CMxsods,cfj vgunguktjK FBYG HIJNgibfukygr,hemlinyjh gvflcsorktu bshgvmeclrm owtfuhbps jovmgclm ortkifhb jpvsmo gcmow ritjsb hpot mci bvrunjhkc,lvgfvhcfjkwlvxi bkhsjg lfdmoerqrtiv ue,thpb vgciFJ .DLKS% MDREF KISTRBYNTJHV?QPG .CMxsods,cfj vgunguktjK FBYG HIJNgibfukygr,hemlinyjh gvflcsorktu bshgvmeclrm owtfuhbps jovmgclm ortkifhb jpvsmo gcmow ritjsb hpot mci bvrunjhkc,lvgfvhcfjkwlvxi bkhsjg lfdmoerqrtiv ue,thpb vgciFJ .DLKS% MDREF KISTRBYNTJHV?QPG .CMxsods,cfj vgunguktjK FBYG HIJNgibfukygr,hemlinyjh gvflcsorktu bshgvmeclrm owtfuhbps jovmgclm ortkifhb jpvsmo gcmow ritjsb hpot mci'
     },
     {
         name: 'Alexis Sirjean',
         role: 'Designer',
-        location: 'Le Meux, FR',
         gradient: '#e02a88',
         image : 'assets/img/nasa1.jpg',
+        mail : 'alexis-sirjean@lamanu-student.fr',
         description : 'bvrunjhkc,lvgfvhcfjkwlvxi bkhsjg lfdmoerqrtiv ue,thpb vgciFJ .DLKS% MDREF KISTRBYNTJHV?QPG .CMxsods,cfj vgunguktjK FBYG HIJNgibfukygr,hemlinyjh gvflcsorktu bshgvmeclrm owtfuhbps jovmgclm ortkifhb jpvsmo gcmow ritjsb hpot mci bvrunjhkc,lvgfvhcfjkwlvxi bkhsjg lfdmoerqrtiv ue,thpb vgciFJ .DLKS% MDREF KISTRBYNTJHV?QPG .CMxsods,cfj vgunguktjK FBYG HIJNgibfukygr,hemlinyjh gvflcsorktu bshgvmeclrm owtfuhbps jovmgclm ortkifhb jpvsmo gcmow ritjsb hpot mci bvrunjhkc,lvgfvhcfjkwlvxi bkhsjg lfdmoerqrtiv ue,thpb vgciFJ .DLKS% MDREF KISTRBYNTJHV?QPG .CMxsods,cfj vgunguktjK FBYG HIJNgibfukygr,hemlinyjh gvflcsorktu bshgvmeclrm owtfuhbps jovmgclm ortkifhb jpvsmo gcmow ritjsb hpot mci'
     },
     {
         name: 'Thomas Fournel',
-        role: 'Developpeur',
-        location: 'Lacroix-Saint-Ouen, FR',
+        role: 'Dev',
         gradient: '#1c4e6d',
         image : 'assets/img/nasa1.jpg',
+        mail : 'thomas-fournel@lamanu-student.fr',
         description : 'bvrunjhkc,lvgfvhcfjkwlvxi bkhsjg lfdmoerqrtiv ue,thpb vgciFJ .DLKS% MDREF KISTRBYNTJHV?QPG .CMxsods,cfj vgunguktjK FBYG HIJNgibfukygr,hemlinyjh gvflcsorktu bshgvmeclrm owtfuhbps jovmgclm ortkifhb jpvsmo gcmow ritjsb hpot mci bvrunjhkc,lvgfvhcfjkwlvxi bkhsjg lfdmoerqrtiv ue,thpb vgciFJ .DLKS% MDREF KISTRBYNTJHV?QPG .CMxsods,cfj vgunguktjK FBYG HIJNgibfukygr,hemlinyjh gvflcsorktu bshgvmeclrm owtfuhbps jovmgclm ortkifhb jpvsmo gcmow ritjsb hpot mci bvrunjhkc,lvgfvhcfjkwlvxi bkhsjg lfdmoerqrtiv ue,thpb vgciFJ .DLKS% MDREF KISTRBYNTJHV?QPG .CMxsods,cfj vgunguktjK FBYG HIJNgibfukygr,hemlinyjh gvflcsorktu bshgvmeclrm owtfuhbps jovmgclm ortkifhb jpvsmo gcmow ritjsb hpot mci'
     },
     {
         name: 'Adrien Cros',
-        role: 'Developpeur',
-        location: 'Élincourt-Sainte-Marguerite, FR',
+        role: 'Dev',
         gradient: '#1c4e6d',
         image : 'assets/img/nasa1.jpg',
+        mail : 'adrien-cros@lamanu-student.fr',
         description : 'bvrunjhkc,lvgfvhcfjkwlvxi bkhsjg lfdmoerqrtiv ue,thpb vgciFJ .DLKS% MDREF KISTRBYNTJHV?QPG .CMxsods,cfj vgunguktjK FBYG HIJNgibfukygr,hemlinyjh gvflcsorktu bshgvmeclrm owtfuhbps jovmgclm ortkifhb jpvsmo gcmow ritjsb hpot mci bvrunjhkc,lvgfvhcfjkwlvxi bkhsjg lfdmoerqrtiv ue,thpb vgciFJ .DLKS% MDREF KISTRBYNTJHV?QPG .CMxsods,cfj vgunguktjK FBYG HIJNgibfukygr,hemlinyjh gvflcsorktu bshgvmeclrm owtfuhbps jovmgclm ortkifhb jpvsmo gcmow ritjsb hpot mci bvrunjhkc,lvgfvhcfjkwlvxi bkhsjg lfdmoerqrtiv ue,thpb vgciFJ .DLKS% MDREF KISTRBYNTJHV?QPG .CMxsods,cfj vgunguktjK FBYG HIJNgibfukygr,hemlinyjh gvflcsorktu bshgvmeclrm owtfuhbps jovmgclm ortkifhb jpvsmo gcmow ritjsb hpot mci'
     }
 ];
@@ -98,34 +98,44 @@ function createCard(data, stackIdx, totalVisible) {
     // Background gradient
     const bg = document.createElement('div');
     bg.className = 'sc-card-bg';
-    bg.style.background = data.gradient;
 
     // Content
+    const spe = document.createElement('div');
+    spe.className = 'card__spe';
+
     const content = document.createElement('div');
     content.className = 'sc-card-content';
     
     const circle = document.createElement('img')
     circle.className = 'image';
     circle.src = data.image;
+
+    const info = document.createElement('div');
+    info.className = 'sc-card-info';
     
     const name = document.createElement('p');
     name.className = 'sc-card-name';
     name.textContent = data.name;
     
-    const role = document.createElement('p');
-    role.className = 'sc-card-role';
-    role.textContent = data.role;
+    const mail = document.createElement('p');
+    mail.className = 'sc-card-mail';
+    mail.textContent = data.mail;
 
-    const loc = document.createElement('div');
-    loc.className = 'sc-card-location';
-    loc.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>` + data.location;
-
-    const description = document.createElement('p')
+    const description = document.createElement('div')
     description.className = 'description'
-    description.textContent = data.description
 
-    content.append(circle, name, role, loc, description);
-    card.append(bg, content);
+    const textZone = document.createElement('div')
+    textZone.className = 'textZone'
+
+    const text = document.createElement('p')
+    text.textContent = data.description
+
+    info.append(name, mail)
+    content.append(circle);
+    bg.append(spe, info)
+    description.append(textZone)
+    textZone.append(text)
+    card.append(bg, content, description);
 
     return card;
 }

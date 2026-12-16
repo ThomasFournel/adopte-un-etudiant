@@ -7,18 +7,24 @@
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/swipPage.css">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Lobster&family=Manrope:wght@200..800&family=Orbitron:wght@400..900&family=Oswald:wght@200..700&family=Pacifico&display=swap"
-        rel="stylesheet">
     <title>Document</title>
 </head>
 
 <body>
-    <header class="header">
+    <div id="top"></div>
+    <header class="header" id="header">
         <img src="assets/img/logo.png" alt="logo site" class="logo">
-        <ion-icon name="menu-outline" class="navBurger"></ion-icon>
+        <div class="nav__container">
+            <nav id='nav' hidden>
+                <a href="home.html">Acceuil</a>
+                <a href="feed.html">Feed</a>
+                <a href="swipPage.html">Swip</a>
+                <a href="index.html">Profil</a>
+            </nav>
+            <ion-icon name="menu-outline" class="navBurger" id="navBurger"></ion-icon>
+        </div>
     </header>
-    <div class="swipCard">
+    <div class="swipCard" id="swipCard">
         <div class="swipCard__wrap">
             <div id="swipCard__stack"></div>
             <div class="swipCard__end" id="swipCard__end" hidden>
@@ -36,9 +42,10 @@
             </div>
         </div>
     </div>
-    <footer class="footer">
-        <div>
-            <p>Rejoignez nous sur les réseaux</p>
+    <footer class="footer" id="footer">
+        <img src="assets/img/logo.png" alt="logo site" class="logo">
+        <div class="media">
+            <p class="manrope-regular">Rejoignez nous sur les réseaux</p>
             <div>
                 <ion-icon name="logo-instagram"></ion-icon>
                 <ion-icon name="logo-tiktok"></ion-icon>
@@ -51,4 +58,5 @@
 <script type="module" src=" https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js "> </script>
 <script nomodule src=" https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js "> </script>
 <script src="assets/js/swipCard.js"></script>
+<script src="assets/js/script.js"></script>
 </html>
