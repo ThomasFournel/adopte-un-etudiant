@@ -1,7 +1,10 @@
 <?php ob_start() ?>
-<h1>404</h1>
+<h1 id="title">404</h1>
 
-<a href="/">Retour à l'accueil</a>
+<?php if (isset($message)) : ?>
+	<p id="message"><?=$message?></p>
+<?php endif; ?>
+<a id="link" href="/">Retour à l'accueil</a>
 
 <?php
 renderTemplate('default', [
