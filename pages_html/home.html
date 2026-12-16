@@ -27,7 +27,7 @@
             <div class="password">
                 <label for="mdp" class="input__label manrope-regular">Mot de passe</label>
                 <input type="password" name="mdp" class="input">
-                <p class="forgot manrope-regular change">Mot de passe oublié</p>
+                <p class="forgot manrope-regular change" id="new__mdp">Mot de passe oublié</p>
             </div>
             <button class="connexion__validation">
                 <p class="manrope-regular">Se connecter</p>
@@ -35,6 +35,19 @@
             <div class="changeMode">
                 <p class="manrope-regular">Vous n'avez pas de compte ?</p>
                 <p id="create" class="manrope-regular change">Créer un compte</p>
+            </div>
+        </form>
+        <form class="connexion hidden" id="mdp">
+            <h1 class="connexion__title manrope__extraBold">Mot de passe oublié</h1>
+            <div class="input__gestion">
+                <label for="email" class="input__label manrope-regular">Email</label>
+                <input type="email" name="email" class="input">
+            </div>
+            <button class="connexion__validation">
+                <p class="manrope-regular">Recevoir un mail</p>
+            </button>
+            <div class="changeMode">
+                <p class="manrope-regular change" id="return__connexion">Retourner à la page de connexion</p>
             </div>
         </form>
         <form class="inscription hidden" id="inscription">

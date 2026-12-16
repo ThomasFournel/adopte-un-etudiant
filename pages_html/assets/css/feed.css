@@ -127,3 +127,7 @@ body{
     color: #222;
     margin: 0;
 }
+
+.display__none{
+    display: none;
+}
