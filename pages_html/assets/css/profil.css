@@ -1,0 +1,136 @@
+*{
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+:root{
+    --blue : #1c4e6d;
+    --pink : #e02a88;
+    --turquoise : #50b9a8;
+}
+
+body{
+    font-family: system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+}
+
+.spe__color{
+    height: 25%;
+    width: 100%;
+    background-color: var(--blue);
+    position: absolute;
+    top: 0;
+    z-index: 0;
+}
+
+.student__image{
+    height: 10rem;
+    width: 10rem;
+    border-radius: 50%;
+    border: solid white ;
+    position: absolute;
+    z-index: 8;
+    bottom: -5rem;
+    left: calc(50% - 5rem);
+}
+
+.student__info{
+    height: 75%;
+    width: 100%;
+    position: absolute;
+    top: 20%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+}
+
+.student__info--scroll{
+    height: 65%;
+    width: 90%;
+    overflow: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+
+.student__info--scroll::-webkit-scrollbar{
+    display: none;
+}
+
+.personalInfo{
+    height: 16rem;
+    width: 80%;
+    max-width: 30rem;
+    border: solid white;
+    border-radius: 2rem;
+    background: linear-gradient(138deg, #9DC4DB9C 61%, #FEFEFE);
+    font-family: 'Manrope', sans-serif;
+    font-weight: ExtraBold;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+}
+
+.profil{
+    font-size: 2em;
+    font-weight: bolder;
+}
+
+.skills {
+    height: 16rem;
+    width: 80%;
+    max-width: 50rem;
+    border: solid white;
+    border-radius: 2rem;
+    background: linear-gradient(138deg, #9DC4DB9C 61%, #FEFEFE);
+    font-family: 'Manrope', sans-serif;
+    font-weight: ExtraBold;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+} 
+
+.project {
+    height: auto;
+    width: auto;
+    border: solid white;
+    border-radius: 2rem;
+    background: linear-gradient(138deg, #9DC4DB9C 61%, #FEFEFE);
+    font-family: 'Manrope', sans-serif;
+    font-weight: ExtraBold;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+} 
+
+.cv {
+    height: auto;
+    width: auto;
+    border: solid white;
+    border-radius: 2rem;
+    background: linear-gradient(138deg, #9DC4DB9C 61%, #FEFEFE);
+    font-family: 'Manrope', sans-serif;
+    font-weight: ExtraBold;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+} 
+
+@media screen and (min-width : 550px) {
+    .student__info--scroll{
+        height: 80%;
+    }
+}
