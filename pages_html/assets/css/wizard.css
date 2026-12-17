@@ -1,17 +1,18 @@
 .question {
     height: auto;
     min-height: calc(100vh - 4rem);
-    padding: 2rem;
-    width: 100%;
+    padding: 1rem;
+    width: 90%;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    font-size: 0.8em;
     gap: 5rem;
 }
 
 .student__level{
-    padding: 2rem;
+    padding: 1rem;
     border: solid white;
     border-radius: 1.5rem;
 }
@@ -22,7 +23,7 @@
 }
 
 .student__spe{
-    padding: 2rem;
+    padding: 1rem;
     border: solid white;
     border-radius: 1.5rem;
 }
@@ -34,4 +35,18 @@
 
 .display__none{
     display: none;
+}
+
+@media screen and (min-width : 500px) {
+    .question{
+        font-size: 1em;
+    }
+
+    .student__level{
+        padding: 2rem;
+    }
+
+    .student__spe{
+        padding: 2rem;
+    }
 }
