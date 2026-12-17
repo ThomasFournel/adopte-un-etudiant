@@ -13,6 +13,29 @@ body{
     justify-content: space-between;
 }
 
+.filter{
+    margin: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.filter__container{
+    margin-top: 2rem;
+    padding: 1rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+    border: solid var(--turquoise);
+    border-radius: 0.5rem;
+}
+
+.filter__container:hover{
+    border: solid white;
+    background:linear-gradient(138deg, #9dc4db 61%, #fefefe);
+}
+
 .cards{
     display: flex;
     flex-wrap: wrap;
