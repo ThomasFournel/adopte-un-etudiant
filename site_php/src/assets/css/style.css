@@ -1,4 +1,212 @@
+@import url("https://fonts.googleapis.com/css2?family=Viga&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap");
+
 * {
-	margin: 0;
-	padding: 0;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --dev_blue: #1c4e6d;
+    --dev_blue_2: #113952;
+    --crea_pink: #e02a88;
+    --crea_pink_2: #ba1e6f;
+    --market_turquoise: #50b9a8;
+    --market_turquoise_2: #389687;
+    --top_height: 35vh;
+}
+
+#header {
+    height: 4rem;
+    max-width: 90vw;
+    margin: 0 auto 2rem auto;
+    transform: translateY(1rem);
+    padding: 0 2rem;
+    border-radius: 1.75rem;
+    background: linear-gradient(165deg, rgb(180, 209, 226) 70%, #fefefe);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    .header__logo {
+        max-width: 50%;
+
+        img {
+            width: 100%;
+        }
+    }
+
+    .header__nav__container {
+        display: flex;
+        gap: 2rem;
+    }
+
+    #header__nav {
+        display: flex;
+        gap: 1rem;
+
+        &.hidden {
+            display: none;
+        }
+
+        a {
+            color: rgb(0, 0, 0);
+            text-decoration: underline;
+            font-size: 1.15em;
+        }
+    }
+
+    #navBurger {
+        font-size: 1.75em;
+    }
+}
+
+#footer {
+    height: 12vh;
+    padding: 0 0.5rem;
+    background: linear-gradient(165deg, rgb(180, 209, 226) 70%, #fefefe);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .footer__logo {
+        width: 40%;
+
+        img {
+            width: 100%;
+        }
+    }
+
+    .footer__media {
+        width: 50%;
+    }
+}
+
+body {
+    background: linear-gradient(312deg, #6ae1b7 0.89%, #c4dae8 79.06%);
+    font-family: "Manrope", sans-serif;
+    overflow-x: hidden;
+}
+
+main {
+    min-height: 88vh;
+}
+
+h1,
+h2,
+h3 {
+    font-family: "Viga";
+}
+
+#top {
+    background: linear-gradient(180deg, #fff 70%, rgba(255, 255, 255, 0));
+    height: var(--top_height);
+    width: 100vw;
+    z-index: -1;
+    position: absolute;
+}
+
+#top__content {
+    height: var(--top_height);
+}
+
+.hidden {
+    display: none;
+}
+
+@media screen and (min-width: 768px) {
+    #footer {
+        justify-content: center;
+        gap: 5rem;
+        .footer__logo {
+            width: 20vw;
+        }
+        .footer__media {
+            width: fit-content;
+        }
+    }
+}
+
+
+
+.account__card {
+    width: 20rem;
+    height: 24rem;
+    background-color: #8bcac0;
+    border-radius: 1.6rem;
+    overflow: hidden;
+}
+
+.account__card__spe {
+    height: 25%;
+    width: 100%;
+    border-top-left-radius: 1.6rem;
+    border-top-right-radius: 1.6rem;
+
+    &.spe--dev {
+        background: linear-gradient(136deg, var(--dev_blue), var(--dev_blue_2));
+    }
+
+    &.spe--crea {
+        background: linear-gradient(136deg, var(--crea_pink), var(--crea_pink_2));
+    }
+
+    &.spe--market {
+        background: linear-gradient(136deg, var(--market_turquoise), var(--market_turquoise_2));
+    }
+
+    p {
+        color: rgba(255, 255, 255, 0.4);
+        position:relative;
+        top: 100%;
+        transform: translate(-20%, -100%) scaleX(1.1);
+        text-align: end;
+        letter-spacing: 0.1rem;
+        font-weight: 500;
+    }
+}
+
+.account__card__image {
+    z-index: 2;
+    height: 5rem;
+    width: 5rem;
+    border-radius: 50%;
+    border: 3px solid white;
+    margin: -2.5rem 0 0 1.2rem;
+
+    img {
+        border-radius: 50%;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}
+
+.account__card__info {
+    margin: 0.5rem 0 0 2rem;
+    z-index: 1;
+
+    .account__card__name {
+        font-size: 22px;
+        font-weight: 800;
+        color: white;
+        line-height: 1.2;
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+    }
+}
+
+.account__card__description {
+    width: calc(100% - 2rem);
+    height: 11rem;
+    margin: 0.8rem auto 0 auto;
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 1.5rem;
+    box-sizing: border-box;
+    padding: 0.8rem;
+    overflow-y: auto;
+
+    font-size: 14px;
+    line-height: 1.4;
+    font-weight: 400;
+    color: #222;
 }
