@@ -19,13 +19,13 @@ if (isset($_POST)) {
                 $account = new Professional();
 
                 try {
-                    $account->setLastName($_POST["lastname"]);
+                    $account->setLastName($_POST["last_name"]);
                 } catch (\Exception $e) {
                     $errors["lastname"] = $e->getMessage();
                 }
 
                 try {
-                    $account->setFirstName($_POST["firstname"]);
+                    $account->setFirstName($_POST["first_name"]);
                 } catch (\Exception $e) {
                     $errors["firstname"] = $e->getMessage();
                 }

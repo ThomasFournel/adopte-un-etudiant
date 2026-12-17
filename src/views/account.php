@@ -1,4 +1,9 @@
 <?php ob_start() ?>
+<?php
+$active = (isset($_POST["type"]) && in_array($_POST["type"], ["connection", "forgot_password", "creation"]))
+    ? $_POST["type"] : "connection";
+$old = fn($key) => htmlspecialchars($_POST[$key] ?? "", ENT_QUOTES);
+?>
 
 <?php if (isset($errors["global"])) :?>
     <p id="global-error"><?=$errors["global"]?></p>

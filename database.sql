@@ -1,3 +1,4 @@
+
 USE `database`;
 
 CREATE TABLE `professional` (
@@ -6,7 +7,7 @@ CREATE TABLE `professional` (
     first_name VARCHAR(127) NOT NULL,
     email VARCHAR(127) NOT NULL,
     password VARCHAR(255) NOT NULL,
-    saved_students VARCHAR(255) NOT NULL DEFAULT ""
+    saved_students VARCHAR(255) NOT NULL DEFAULT ''
 ) ENGINE=InnoDB;
 
 CREATE TABLE `student` (
@@ -15,13 +16,11 @@ CREATE TABLE `student` (
     first_name VARCHAR(127) NOT NULL,
     email VARCHAR(127) NOT NULL,
     password VARCHAR(255) NOT NULL,
-    profile_picture VARCHAR(31) NOT NULL DEFAULT "",
+    profile_picture VARCHAR(31) NOT NULL DEFAULT '',
     wants_stage BOOLEAN NOT NULL DEFAULT 0,
     wants_alternance BOOLEAN NOT NULL DEFAULT 0,
-    -- wanted ENUM('alternance', 'stage') NOT NULL DEFAULT `alternance`,
     spe ENUM('dev', 'crea', 'market') NULL DEFAULT NULL,
     grade TINYINT(1) NOT NULL DEFAULT 0
-    -- grade INT NOT NULL DEFAULT 0 CHECK (grade between 1 and 5)
 ) ENGINE=InnoDB;
 
 CREATE TABLE `student_page` (
@@ -32,7 +31,10 @@ CREATE TABLE `student_page` (
     tools VARCHAR(255) NOT NULL,
     description TEXT NOT NULL,
     projects_order VARCHAR(255) NULL,
-    CONSTRAINT `fk_student_id` FOREIGN KEY (`student_id`) REFERENCES `student`(`id`) ON DELETE RESTRICT
+    CONSTRAINT `fk_student_id`
+        FOREIGN KEY (`student_id`)
+        REFERENCES `student`(`id`)
+        ON DELETE RESTRICT
 ) ENGINE=InnoDB;
 
 CREATE TABLE `student_project` (
@@ -42,10 +44,10 @@ CREATE TABLE `student_project` (
     image VARCHAR(15) NULL,
     project_date DATE NOT NULL,
     created_at DATE NOT NULL DEFAULT (CURRENT_DATE)
-)
+) ENGINE=InnoDB;
 
 CREATE TABLE `admin` (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(127) NOT NULl,
+    name VARCHAR(127) NOT NULL,
     password VARCHAR(255) NOT NULL
-)
+) ENGINE=InnoDB;

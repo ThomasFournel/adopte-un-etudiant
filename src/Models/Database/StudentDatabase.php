@@ -129,7 +129,9 @@ class StudentDatabase extends ConnectionPDO {
         $student->setProfilePicture($data["profile_picture"]);
         $student->setWantsStage($data["wants_stage"]);
         $student->setWantsAlternance($data["wants_alternance"]);
-        $student->setSpe($data["spe"]);
+        if (!empty($data["spe"])) {
+            $student->setSpe($data["spe"]);
+        }
         $student->setGrade($data["grade"] == 1);
     }
 
