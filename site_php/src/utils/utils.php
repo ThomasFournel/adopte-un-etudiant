@@ -13,7 +13,7 @@ function renderView($path, $data = []) {
 	require "views/$path.php";
 }
 
-function render404($message) {
+function render404($message = "") {
 	extract(["message" => $message]);
 	require "views/404.php";
 }
@@ -42,12 +42,12 @@ function uploadImage($file, $dir = "") {
 		throw new Exception("Problème de connexion avec le dossier de sauvegarde.");
 	}
 
-	$filename = bin2hex(random_bytes(16)) . '.' . $extensions[$info];
+	$filename = bin2hex(random_bytes(13)) . '.' . $extensions[$info];
 	$destination = $directory . '/' . $filename;
 
 	if (!move_uploaded_file($file['tmp_name'], $destination)) {
 		throw new Exception("Erreur lors de l'envoie de l'image");
 	}
 
-	echo 'Saved as: ' . htmlspecialchars($filename, ENT_QUOTES, 'UTF-8');
+	return $filename;
 }
