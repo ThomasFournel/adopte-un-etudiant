@@ -1,0 +1,128 @@
+.student__image {
+    height: 10rem;
+    width: 10rem;
+    margin: auto;
+    border: solid white;
+    position: relative;
+    z-index: 8;
+    border-radius: 999px;
+
+    * {
+        border-radius: 999px;
+    }
+
+    img {
+        height: 100%;
+        width: 100%;
+    }
+
+    #student__image__form {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 100%;
+
+        input {
+            height: 100%;
+            width: 100%;
+            cursor: pointer;
+            font-size: 0;
+        }
+    }
+}
+
+.student__container {
+    height: 75%;
+    width: 100%;
+    position: absolute;
+    top: 20%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+}
+
+.student--scroll {
+    height: 65%;
+    width: 90%;
+    overflow: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+
+.student--scroll::-webkit-scrollbar {
+    display: none;
+}
+
+.student__info {
+    height: 16rem;
+    width: 80%;
+    max-width: 30rem;
+    border: solid white;
+    border-radius: 2rem;
+    background: linear-gradient(138deg, #9dc4db9c 61%, #fefefe);
+
+    font-weight: 600;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+}
+
+.student__category__title {
+    font-size: 2em;
+    font-weight: bolder;
+}
+
+.student__description {
+    height: 16rem;
+    width: 80%;
+    max-width: 50rem;
+    border: solid white;
+    border-radius: 2rem;
+    background: linear-gradient(138deg, #9dc4db9c 61%, #fefefe);
+
+    font-weight: 600;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    .student__description__text {
+        height: 70%;
+        textarea {
+            resize: none;
+            height: 85%;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0);
+            border: 1px solid rgba(0, 0, 0, 0);
+            border-radius: 0.2rem;
+            padding: 0.2rem;
+
+            &:hover {
+                border: 1px solid black;
+            }
+        }
+
+        button {
+            display: block;
+            margin: auto;
+            background-color: white;
+            outline: none;
+            border: none;
+            padding: 0.3rem 0.6rem;
+            border-radius: 0.6rem;
+            cursor: pointer;
+        }
+    }
+}
+
+@media screen and (min-width: 550px) {
+    .student__info--scroll {
+        height: 90%;
+    }
+}
