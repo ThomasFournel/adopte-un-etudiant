@@ -1,0 +1,24 @@
+body * {
+    width : 100vw;
+    position: absolute;
+}
+
+#title {
+    font-size: 10rem;
+    text-align: center;
+    top : 2vh;
+}
+
+#message {
+    font-size: 1.75rem;
+    font-weight: 550;
+    text-align: center;
+    top : 35vh;
+}
+
+#link {
+    font-size: 1.25rem;
+    color: inherit;
+    text-align: center;
+    top : 45vh;
+}
