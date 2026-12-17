@@ -1,3 +1,1 @@
-site_php/database/
-node_modules/
-database.sql
+src/uploads/
