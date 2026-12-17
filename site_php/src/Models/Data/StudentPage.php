@@ -18,11 +18,11 @@ class StudentPage {
     public function getID() : int {return $this->id;}
     public function getStudentID() : int {return $this->student_id;}
     public function getStudent() : Student {return (new StudentDatabase())->getByID($this->student_id);}
-    public function getSkills() : array {return $this->skills;}
-    public function getExperiences() : array {return $this->experiences;}
-    public function getTools() : array {return $this->tools;}
+    public function getSkills() : string {return $this->skills;}
+    public function getExperiences() : string {return $this->experiences;}
+    public function getTools() : string {return $this->tools;}
     public function getDescription() : string {return $this->description;}
-    public function getProjectsOrder() : array {return $this->projects_order;}
+    public function getProjectsOrder() : string {return $this->projects_order;}
 
     public function setID(int $id) {
         if (!empty($this->id) && $this->id != 0) throw new Exception("Un Identifiant est déjà donné");
@@ -35,26 +35,22 @@ class StudentPage {
         $this->student_id = $student_id;
     }
 
-    public function setSkills($skills = []) {
+    public function setSkills(string $skills) {
         if (empty($skills)) throw new Exception("Vous devez avoir des compétences");
-        if (sizeof($skills) > 3) throw new Exception("Vous ne pouvez pas avoir plus de 3 compétences");
-        $data = htmlspecialchars(implode(", ", str_replace(",", "\,", $skills)));
-        if (strlen($data) >= 1024) throw new Exception("Le nombre de charactères est trop élevé");
-        $this->skills = $data;
+        if (strlen($skills) >= 1024) throw new Exception("Le nombre de charactères est trop élevé");
+        $this->skills = $skills;
     }
 
-    public function setExperiences($experiences = []) {
+    public function setExperiences(string $experiences) {
         if (empty($experiences)) throw new Exception("Vous devez avoir des compétences");
-        $data = htmlspecialchars(implode(", ", str_replace(",", "\,", $experiences)));
-        if (strlen($data) >= 1024) throw new Exception("Le nombre de charactères est trop élevé");
-        $this->experiences = $data;
+        if (strlen($experiences) >= 1024) throw new Exception("Le nombre de charactères est trop élevé");
+        $this->experiences = $experiences;
     }
 
-    public function setTools($tools = []) {
+    public function setTools(string $tools) {
         if (empty($tools)) throw new Exception("Vous devez avoir des compétences");
-        $data = htmlspecialchars(implode(", ", str_replace(",", "\,", $tools)));
-        if (strlen($data) >= 256) throw new Exception("Le nombre de charactères est trop élevé");
-        $this->tools = $data;
+        if (strlen($tools) >= 256) throw new Exception("Le nombre de charactères est trop élevé");
+        $this->tools = $tools;
     }
 
     public function setDescription($description = "") {

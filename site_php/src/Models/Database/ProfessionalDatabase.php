@@ -40,6 +40,24 @@ class ProfessionalDatabase extends ConnectionPDO {
         }
     }
 
+    /** Returns a list of all Professionals */
+    public function getAll() : array {
+        $query = $this->db->prepare("SELECT * FROM professional WHERE 1");
+
+        if (!$query->execute()) throw new Exception("Erreur lors de connection à la base de données, veuillez réessayer plus tard");
+
+        $data = $query->fetchAll(PDO::FETCH_ASSOC);
+        if ($data) {
+            $professionalList = [];
+            foreach ($data as $professional) {
+                $professionalList[] = self::createProfessionalFromData($professional);
+            }
+            return $professionalList;
+        } else {
+            throw new Exception("Aucun compte de trouvé");
+        }
+    }
+
     public function create(Professional $professional) {
         $query = $this->db->prepare("INSERT INTO `professional`(`last_name`, `first_name`, `email`, `password`) VALUES (:last_name, :first_name, :email, :password)");
         $query->bindValue(':last_name', $professional->getLastName(), PDO::PARAM_STR);

@@ -18,9 +18,10 @@ class StudentProjectDatabase extends ConnectionPDO {
 
         $data = $query->fetch(PDO::FETCH_ASSOC);
         if ($data) {
+            $project->setID($data["id"]);
             self::giveDataToProject($data, $project);
         } else {
-            throw new Exception("Compte non trouvé");
+            throw new Exception("Projet non trouvé");
         }
     }
 
@@ -39,7 +40,7 @@ class StudentProjectDatabase extends ConnectionPDO {
             }
             return $projectList;
         } else {
-            throw new Exception("Aucun étudiant de trouvé");
+            throw new Exception("Aucun projet de trouvé");
         }
     }
 

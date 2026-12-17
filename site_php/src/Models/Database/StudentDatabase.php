@@ -5,6 +5,7 @@ namespace Models\Database;
 use Exception;
 use PDO;
 use Models\ConnectionPDO;
+use Models\StudentFilters;
 use Models\Data\Student;
 
 class StudentDatabase extends ConnectionPDO {
@@ -50,7 +51,7 @@ class StudentDatabase extends ConnectionPDO {
         if ($data) {
             $studentList = [];
             foreach ($data as $student) {
-                $studentList[] = self::createStudentFromData($data);
+                $studentList[] = self::createStudentFromData($student);
             }
             return $studentList;
         } else {
@@ -60,49 +61,14 @@ class StudentDatabase extends ConnectionPDO {
 
     /**
         Returns a list of Student filtered with the given filters
-        * @param $student filters to search with :
-        student->grade (string) => should search for a B2 ("B2") or a B1 ("B1")
-        student->spe (string) => should search for a specific spe
-        student->wants_stage (boolean) OR student->wants_alternance (boolean) => should search for a student that wants a stage or alternance
+        * @param $filters filters to search with
     */
-    public function getByFilters(Student $student) : array {
-        $sql = "SELECT * FROM student";
-        $boundValues = [];
-        $addedWhere = false;
+    public function getByFilters(StudentFilters $filters) : array {
+        $sqlData = $filters->getSQL("SELECT * FROM student");
 
-        if ($student->getGrade() != null) {
-            $sql .= " WHERE ";
-            $addedWhere = true;
+        $query = $this->db->prepare($sqlData["sql"]);
 
-            $sql .= "grade = :grade";
-            $boundValues["grade"] = ["value" => $student->getGrade() == "B2" ? 1 : 0, "type" => PDO::PARAM_INT];
-        }
-
-        if ($student->getSpe() != null) {
-            if ($addedWhere) {$sql .= " AND ";}
-            else {$sql .= " WHERE "; $addedWhere = true;}
-
-            $sql .= "spe = :spe";
-            $boundValues["spe"] = ["value" => $student->getSpe(), "type" => PDO::PARAM_STR];
-        }
-
-        if ($student->wants_stage()) {
-            if ($addedWhere) {$sql .= " AND ";}
-            else {$sql .= " WHERE "; $addedWhere = true;}
-
-            $sql .= "wants_stage = :wants_stage";
-            $boundValues["wants_stage"] = ["value" => true, "type" => PDO::PARAM_BOOL];
-        } elseif ($student->wants_alternance()) {
-            if ($addedWhere) {$sql .= " AND ";}
-            else {$sql .= " WHERE "; $addedWhere = true;}
-
-            $sql .= "wants_alternance = :wants_alternance";
-            $boundValues["wants_alternance"] = ["value" => true, "type" => PDO::PARAM_BOOL];
-        }
-
-        $query = $this->db->prepare($sql);
-
-        foreach ($boundValues as $key => $value) {
+        foreach ($sqlData["boundValues"] as $key => $value) {
             $query->bindValue($key, $value["value"], $value["type"]);
         }
 
@@ -112,7 +78,7 @@ class StudentDatabase extends ConnectionPDO {
         if ($data) {
             $studentList = [];
             foreach ($data as $student) {
-                $studentList[] = self::createStudentFromData($data);
+                $studentList[] = self::createStudentFromData($student);
             }
             return $studentList;
         } else {
@@ -139,8 +105,8 @@ class StudentDatabase extends ConnectionPDO {
         $query->bindValue(':email', $student->getEmail(), PDO::PARAM_STR);
         $query->bindValue(':password', $student->getPassword(), PDO::PARAM_STR);
         $query->bindValue(':profile_picture', $student->getProfilePicture(), PDO::PARAM_STR);
-        $query->bindValue(':wants_stage', $student->wants_stage(), PDO::PARAM_BOOL);
-        $query->bindValue(':wants_alternance', $student->wants_alternance(), PDO::PARAM_BOOL);
+        $query->bindValue(':wants_stage', $student->wantsStage(), PDO::PARAM_BOOL);
+        $query->bindValue(':wants_alternance', $student->wantsAlternance(), PDO::PARAM_BOOL);
         $query->bindValue(':spe', $student->getSpe(), PDO::PARAM_STR);
         $query->bindValue(':grade', $student->getGrade() == "B2" ? 1 : 0, PDO::PARAM_INT);
         $query->bindValue(':id', $student->getID(), PDO::PARAM_INT);
@@ -163,6 +129,8 @@ class StudentDatabase extends ConnectionPDO {
         $student->setProfilePicture($data["profile_picture"]);
         $student->setWantsStage($data["wants_stage"]);
         $student->setWantsAlternance($data["wants_alternance"]);
+        $student->setSpe($data["spe"]);
+        $student->setGrade($data["grade"] == 1);
     }
 
     private static function createStudentFromData(array $data) : Student {

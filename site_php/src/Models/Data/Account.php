@@ -16,6 +16,7 @@ abstract class Account {
     public function getLastName() : string {return $this->last_name;}
     public function getFirstName() : string {return $this->first_name;}
     public function getEmail() : string {return $this->email;}
+    public function getPassword() : string {return $this->password;}
 
     public function setID(int $id) {
         if (!empty($this->id) && $this->id != 0) throw new Exception("Un Identifiant est déjà donné");

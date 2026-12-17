@@ -6,7 +6,7 @@ use Exception;
 use PDO;
 
 class Student extends Account {
-    private string $profile_picture;
+    private string $profile_picture = "";
     private bool $wants_stage;
     private bool $wants_alternance;
     private string $spe;
@@ -15,11 +15,11 @@ class Student extends Account {
     public function getProfilePicture() : string {return $this->profile_picture;}
     public function wantsStage() : bool {return $this->wants_stage;}
     public function wantsAlternance() : bool {return $this->wants_alternance;}
-    public function getSpe() : string {return $this->spe;}
+    public function getSpe() : string {return $this->spe ?? "";}
     public function getGrade() : string {return $this->isB2 ? "B2" : "B1";}
 
     public function setProfilePicture($profile_picture = "") {
-        if (strlen($profile_picture) >= 16) throw new Exception("Erreur de sauvegarde de votre photo de profile");
+        if (strlen($profile_picture) > 32) throw new Exception("Erreur de sauvegarde de votre photo de profile");
         $this->profile_picture = $profile_picture;
     }
 
@@ -28,7 +28,7 @@ class Student extends Account {
 
     public function setSpe($spe = "") {
         if ($spe == "") throw new Exception("Vous devez avoir une spécialité");
-        if (in_array($spe, ['dev', 'crea', 'market'])) throw new Exception("Erreur de sauvegarde de votre spécialité");
+        if (!in_array($spe, ['dev', 'crea', 'market'])) throw new Exception("Erreur de sauvegarde de votre spécialité");
         $this->spe = htmlspecialchars($spe);
     }
 
