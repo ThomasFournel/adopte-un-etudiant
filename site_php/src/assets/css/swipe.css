@@ -1,0 +1,164 @@
+#swipe__container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.75rem;
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.swipe__wrap {
+    position: relative;
+    width: 18.75rem;
+    height: 25rem;
+}
+
+#swipe__end {
+    height: 12rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1rem;
+    background-color: #a9dad1;
+    border-radius: 1rem;
+    position: absolute;
+    top: 0;
+
+    &.hidden {
+        display: none;
+    }
+
+    .swipe__end__submit {
+        margin: 0.5rem 0;
+        padding: 0.4rem 0.6rem;
+        background-color: white;
+        font-size: 1rem;
+        border: none;
+        outline: none;
+        cursor: pointer;
+        border-radius: 0.5rem;
+    }
+
+    #swipe__restart {
+        padding: 0.4rem 0.6rem;
+        background-color: white;
+        font-size: 1rem;
+        user-select: none;
+        cursor: pointer;
+        border-radius: 0.5rem;
+    }
+}
+
+.account__card.is-dragging {
+    cursor: grabbing;
+    transition: none;
+}
+
+.account__card.is-flying {
+    transition:
+        transform 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+        opacity 0.45s ease;
+}
+
+/* ── Done state ── */
+.account__card__end {
+    height: 25rem;
+    position: absolute;
+    inset: 0;
+    border-radius: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    gap: 8px;
+    animation: sc-fade-in 0.4s ease;
+}
+
+.account__card__end--title {
+    font-size: 22px;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.account__card__end--text {
+    font-size: 14px;
+    color: #64748b;
+}
+
+.account__card__restart {
+    margin-top: 12px;
+    padding: 10px 28px;
+    background: #6366f1;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition:
+        opacity 0.15s,
+        transform 0.15s;
+}
+
+.account__card__restart:hover {
+    opacity: 0.88;
+    transform: scale(1.04);
+}
+
+/* ── Action buttons ── */
+.swipe__action__container {
+    display: flex;
+    gap: 28px;
+}
+
+.swipe__action {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition:
+        transform 0.15s,
+        box-shadow 0.15s;
+    &:hover {
+        transform: scale(1.12);
+    }
+
+    &:active {
+        transform: scale(0.95);
+    }
+}
+
+#swipe__pass {
+    background: #fff;
+    color: #ef4444;
+    font-size: 2rem;
+    box-shadow: 0 4px 16px rgba(239, 68, 68, 0.22);
+}
+
+#swipe__like {
+    background: #fff;
+    color: #22c55e;
+    font-size: 2rem;
+    box-shadow: 0 4px 16px rgba(34, 197, 94, 0.22);
+}
+
+@keyframes sc-fade-in {
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
