@@ -3,7 +3,7 @@ require 'utils/utils.php';
 require 'utils/splAutoload.php';
 
 $path = $_SERVER['REDIRECT_URL'];
-
+session_start();
 
 if ($path == '/') {
 	require 'controllers/indexController.php';
