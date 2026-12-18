@@ -12,6 +12,9 @@ Test1234!
 
 INSERT INTO student (last_name, first_name, email, password)
 VALUES ('Dupont', 'Jean', 'jean@lamanu-student.fr', '$2y$12$gZCWN2lkRAIw.IVmq.O.2uCUaKC2.XVEE5HCj3XBRX3nS6mdaWHKO');
+INSERT INTO student_page (student_id, skills, experiences, tools, description)
+SELECT id, 'PHP, SQL', 'Aucune', 'VS Code, Docker', 'Ma description.'
+FROM student WHERE email = 'jean@lamanu-student.fr';
 
 INSERT INTO professional (last_name, first_name, email, password)
 VALUES ('CROS', 'Adrien', 'adrien.cros2007@gmail.com', '$2y$12$gZCWN2lkRAIw.IVmq.O.2uCUaKC2.XVEE5HCj3XBRX3nS6mdaWHKO');

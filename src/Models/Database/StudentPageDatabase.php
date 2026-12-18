@@ -78,8 +78,6 @@ class StudentPageDatabase extends ConnectionPDO {
         $query->bindValue(':projects_order', $page->getProjectsOrder(), PDO::PARAM_STR);
         $query->bindValue(':id', $page->getID(), PDO::PARAM_INT);
 
-        var_dump($page->getID());
-
         if (!$query->execute()) throw new Exception("Erreur lors de connection à la base de données, veuillez réessayer plus tard");
     }
 
