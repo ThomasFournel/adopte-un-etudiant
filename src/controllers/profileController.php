@@ -18,7 +18,7 @@ try {
     exit;
 }
 
-$canEdit = isset($_SESSION["account"]) && $_SESSION["account"]->getID() == $student->getID();
+$canEdit = isset($_SESSION["account"]) && $_SESSION["account"] instanceof Models\Data\Student && $_SESSION["account"]->getID() == $student->getID();
 $error = [];
 
 if ($canEdit) {
